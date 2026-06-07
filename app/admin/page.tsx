@@ -1,15 +1,13 @@
 import React from 'react';
-import { prisma } from '@/lib/prisma';
+import { getClimateActions, getClimateTips } from '@/lib/dbActions';
 import AdminClient from './AdminClient';
 import { ClimateAction, ClimateTip } from '@/lib/types';
 
 export const revalidate = 0; // Fetch fresh data on every request
 
 export default async function AdminPage() {
-  const dbActions = await prisma.climateAction.findMany({
-    orderBy: { date: 'desc' },
-  });
-  const dbTips = await prisma.climateTip.findMany();
+  const dbActions = await getClimateActions();
+  const dbTips = await getClimateTips();
 
   const formattedActions: ClimateAction[] = dbActions.map((act) => ({
     id: act.id,

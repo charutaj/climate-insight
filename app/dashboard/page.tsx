@@ -1,15 +1,12 @@
 import React from 'react';
-import { prisma } from '@/lib/prisma';
-import { getClimateStats } from '@/lib/dbActions';
+import { getClimateStats, getClimateActions } from '@/lib/dbActions';
 import DashboardClient from './DashboardClient';
 import { ClimateAction, ClimateStat } from '@/lib/types';
 
 export const revalidate = 0; // Fetch fresh data on every request
 
 export default async function DashboardPage() {
-  const dbActions = await prisma.climateAction.findMany({
-    orderBy: { date: 'desc' },
-  });
+  const dbActions = await getClimateActions();
 
   const formattedActions: ClimateAction[] = dbActions.map((act) => ({
     id: act.id,
