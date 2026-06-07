@@ -21,5 +21,17 @@ model ClimateTip {
   title       String
   description String
   category    String
+  impactLevel String   @default("Medium")
   createdAt   DateTime @default(now())
+}
+
+model ClimateStat {
+  id          String   @id @default(cuid())
+  title       String
+  value       String
+  unit        String
+  change      String
+  trend       String
+  color       String
+  description String
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ClimateProvider } from "@/context/ClimateContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -31,13 +30,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-        <ClimateProvider>
-          <Navbar />
-          <main className="flex-grow flex flex-col w-full">
-            {children}
-          </main>
-          <Footer />
-        </ClimateProvider>
+        <Navbar />
+        <main className="flex-grow flex flex-col w-full">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
